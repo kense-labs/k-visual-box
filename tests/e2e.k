@@ -11,5 +11,8 @@ fn main() {
 
     let flat = visual_box::quartiles(5, 5, 5);
     assert(flat.ok && flat.iqr == 0 && flat.low_fence == 5 && flat.high_fence == 5);
+    assert(visual_box::box_diagnostic(0) == "ok");
+    assert(visual_box::box_diagnostic(1) == "unsorted_quartile_order");
+    assert(visual_box::box_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
