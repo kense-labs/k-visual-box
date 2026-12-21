@@ -11,13 +11,13 @@ struct BoxStats {
     high_fence: i64  = 0,
 }
 
-fn box_diagnostic(rc: i64) -> const u8[:] {
+inline fn box_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsorted_quartile_order"; }
     return "unknown_error";
 }
 
-fn quartiles(q1: i64, med: i64, q3: i64) -> BoxStats {
+inline fn quartiles(q1: i64, med: i64, q3: i64) -> BoxStats {
     if q1 > med || med > q3 {
         return BoxStats { ok: false, rc: 1, .. };
     }
